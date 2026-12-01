@@ -1,0 +1,114 @@
+<!--title: Лосось филе охлаждённое в/у ПРЕМИУМ — Северная Волна-->
+<!--desc: Филе лосося охлаждённое в вакуумной упаковке, премиум. Цена за кг, хранение от −2 до +4 °C, доставка по Санкт-Петербургу с термоконтролем.-->
+<!--active: catalog-->
+
+<section style="padding:40px 0 100px" class="bg-frost">
+  <div class="wrap">
+    <nav class="crumbs" style="color:var(--muted)"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><a id="bc-cat" href="catalog.html">Категория</a></nav>
+    <div class="pd">
+      <div class="pd-gal">
+        <div class="pd-main" id="pmain">
+          <div class="fallback"><svg viewBox="0 0 69 55"><use href="#bear"/></svg></div>
+          <img id="pimg" alt="" onload="this.style.opacity=1" onerror="this.style.opacity=0">
+          <div class="stamp" id="pstamp"></div>
+        </div>
+        <div class="pd-thumbs" id="pthumbs"></div>
+      </div>
+      <div class="pd-info">
+        <span class="art" id="part">Артикул уточняется</span>
+        <h1 id="pname">Товар</h1>
+        <span class="stock" id="pstock"><i></i>В наличии</span>
+        <div class="buy">
+          <div class="price" id="pprice">0 ₽</div>
+          <p class="pnote">Ориентировочная цена. Точную стоимость и фасовку подтвердит менеджер.</p>
+          <div class="buy-row">
+            <div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><input id="pq" value="1" inputmode="decimal" aria-label="Количество"><span id="pu">кг</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
+            <button class="btn btn-wine" id="padd" data-qty="#pq">В список заявки <svg><use href="#i-plus"/></svg></button>
+          </div>
+          <a href="#" class="btn btn-out" style="width:100%;margin-top:12px" data-modal id="pask">Задать вопрос менеджеру</a>
+        </div>
+        <div class="specs">
+          <div class="spec"><span class="ic"><svg><use href="#i-box"/></svg></span><div><small>Упаковка</small><b id="spack">—</b></div></div>
+          <div class="spec"><span class="ic"><svg><use href="#i-truck"/></svg></span><div><small>Доставка</small><b>Бесплатно, СПб</b></div></div>
+          <div class="spec"><span class="ic"><svg><use href="#i-doc"/></svg></span><div><small>Документы</small><b>Ветсопровождение</b></div></div>
+          <div class="spec"><span class="ic"><svg><use href="#i-leaf"/></svg></span><div><small>Состав</small><b>Без химических консервантов</b></div></div>
+        </div>
+        <div class="therm io" id="ptherm">
+          <div class="t">Условия хранения<span id="tlabel"></span></div>
+          <div class="th-bar"><div class="th-ok" id="tok"></div></div>
+          <div class="th-sc"><span>−20 °C</span><span>−10 °C</span><span>0 °C</span><span>+10 °C</span></div>
+          <div class="t" style="margin:20px 0 0">Срок годности<span id="llabel"></span></div>
+          <div class="shelf" id="shelf"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tab-h"><button class="on">Описание</button><button>Доставка и оплата</button><button>Для шефа</button></div>
+      <div class="tab-p on"><div class="prose" id="pdesc"></div></div>
+      <div class="tab-p"><div class="dl-grid">
+        <div class="dl"><span class="ic"><svg><use href="#i-truck"/></svg></span><b>Доставка</b><p>По Санкт-Петербургу и Ленинградской области — собственным транспортом с термоконтролем. В другие регионы России — по условиям договора.</p></div>
+        <div class="dl"><span class="ic"><svg><use href="#i-ruble"/></svg></span><b>Оплата</b><p>Предоплата для новых клиентов. Для постоянных партнёров — оплата по факту или с отсрочкой платежа.</p></div>
+        <div class="dl"><span class="ic"><svg><use href="#i-doc"/></svg></span><b>Документы</b><p>Договор поставки, счёт, накладные и ветеринарные сопроводительные документы к каждой партии.</p></div>
+      </div><p style="margin-top:24px"><a class="btn btn-out" href="delivery.html">Все условия работы <svg><use href="#i-ar"/></svg></a></p></div>
+      <div class="tab-p"><div class="prose" id="pchef"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h-row"><div><div class="kicker"><svg><use href="#wave-k"/></svg>Из этой категории</div><h2>Ещё <i>позиции</i></h2></div><a class="btn btn-out" id="more-cat" href="catalog.html">Вся категория <svg><use href="#i-ar"/></svg></a></div>
+    <div class="pgrid" id="rel"></div>
+  </div>
+</section>
+
+<!--script-->
+(function(){
+const C=NW_CATS,P=NW_PRODUCTS,I=NW_IMG,$=s=>document.querySelector(s);
+const id=new URLSearchParams(location.search).get('id')||'losos-file-ohl';
+const p=P.find(x=>x.id===id)||P.find(x=>x.id==='losos-file-ohl');
+const c=C.find(x=>x.id===p.c);
+const name=p.n.replace(/ ?ПРЕМИУМ/,'');const prem=/ПРЕМИУМ/.test(p.n);
+document.title=name+' — купить оптом | Северная Волна';
+$('#bc-cat').textContent=c.n;$('#bc-cat').href='catalog.html#'+c.id;$('#more-cat').href='catalog.html#'+c.id;
+$('#pname').textContent=name;
+if(p.art)$('#part').textContent='Артикул '+p.art;
+$('#pprice').innerHTML=NW.fmt(p.p)+' ₽<small>'+(p.u?'/ '+p.u:'')+'</small>';
+$('#pu').textContent=NW.unitOf(p);
+$('#padd').dataset.add=p.id;
+$('#pask').dataset.msg='Вопрос по позиции: '+name;
+$('#pstamp').innerHTML=(p.f.includes('new')?'<span class="tag new">New</span>':'')+(p.f.includes('sale')?'<span class="tag sale">Sale</span>':'')+(prem?'<span class="tag prem">★ Премиум</span>':'');
+$('#spack').textContent=/в\/у/.test(p.n)?'Вакуум':(/(\d+ ?г|кг)/.test(p.n)?'Фасованный':'Весовой');
+if(!p.stock)$('#pstock').innerHTML='<i></i>Наличие уточняйте у менеджера';
+/* gallery: фото категории + смежные (замените на фото товара) */
+const imgs=[p.img,c.img,'u:1779517935205-308980c8a9e9','u:1773739685848-a46fb41ae4f0'].filter((v,i,a)=>a.indexOf(v)===i);
+const main=$('#pimg');main.src=NW_SRC(imgs[0],1200);main.alt=name;
+$('#pthumbs').innerHTML=imgs.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}" aria-label="Фото ${i+1}"><img src="${NW_SRC(s,300)}" alt="" loading="lazy" onerror="this.remove()"></button>`).join('');
+$('#pthumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;main.style.opacity=1;main.src=NW_SRC(b.dataset.s,1200);$('#pthumbs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+const pm=$('#pmain');pm.addEventListener('click',()=>pm.classList.toggle('zoom'));
+pm.addEventListener('mousemove',e=>{const r=pm.getBoundingClientRect();main.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
+pm.addEventListener('mouseleave',()=>pm.classList.remove('zoom'));
+/* хранение */
+const S=p.store||(/с\/м|в\/м/.test(p.n)?[-20,-18]:null);
+if(S){const pos=t=>(t+20)/30*100;$('#tok').style.left=pos(S[0])+'%';$('#tok').style.width=Math.max(3,pos(S[1])-pos(S[0]))+'%';
+ $('#tlabel').textContent=(S[0]===-20?'не выше −18 °C':('от '+(S[0]>0?'+':'')+S[0]+' до +'+S[1]+' °C'))}
+else{$('#tok').style.display='none';$('#tlabel').textContent='уточняйте у менеджера'}
+if(p.life){$('#llabel').textContent=p.life+' суток';$('#shelf').innerHTML=Array.from({length:Math.min(p.life,14)},(_,i)=>`<i style="transition-delay:${.4+i*.08}s">${i+1}</i>`).join('')}
+else{$('#llabel').textContent='указан на упаковке';$('#shelf').style.display='none'}
+/* описание */
+const fish=(name.match(/Лосось|Форель|Треска|Судак|Палтус|Тунец|Сельдь|Скумбрия|Белуга|Кета|Горбуша|Креветка|Мидии|Гребешок|Кальмар|Осьминог|Икра|Зубатка|Масляная|Пикша|Минтай|Щука|Кижуч|Камбала|Окунь|Сайда|Тилапия|Пангасиус/)||[c.n])[0];
+$('#pdesc').innerHTML=`<p><b>${name}</b> — позиция категории «${c.n.toLowerCase()}». ${c.d}.</p>
+<p>Сырьё закупаем у проверенных хозяйств и импортёров, разделку и упаковку выполняем на собственном производстве в Ленинградской области. Каждая партия сопровождается ветеринарными документами.</p>
+<ul><li>Без химических консервантов</li><li>Ручная разделка и контроль на каждом этапе</li><li>Доставка с соблюдением температурного режима</li></ul>
+<p>Нужна другая нарезка, порционирование или фасовка? <a href="services.html" style="color:var(--wine);font-weight:700">Сделаем под ваши техкарты →</a></p>`;
+$('#pchef').innerHTML=`<h3 style="margin-top:0">Как работать с продуктом</h3><ul>
+<li>Приёмка: проверьте целостность упаковки и температуру продукта при получении.</li>
+<li>Храните в заводской упаковке до начала работы, вскрытый продукт — используйте в течение смены.</li>
+<li>Планируйте закупку под фактический расход: мы привозим регулярно, запас на складе не нужен.</li></ul>
+<blockquote>«${fish}» стабильного качества — это предсказуемый выход порций и себестоимость блюда.</blockquote>`;
+/* похожие */
+const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4);
+$('#rel').innerHTML=rel.map(NW.card).join('');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=$('#pq');q.value=Math.max(1,(parseFloat(q.value)||1)+ +b.dataset.q)});
+})();

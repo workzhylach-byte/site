@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Северная Волна — свежая рыба и морепродукты для ресторанов Петербурга</title>
 <meta name="description" content="Производство и оптовые поставки свежей рыбы, икры и морепродуктов для ресторанов, отелей и магазинов Санкт-Петербурга. Бесплатная доставка с термоконтролем.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b7ac6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -544,6 +549,125 @@ body.lock{overflow:hidden}
     mask-image:linear-gradient(90deg,transparent 0,#000 25%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
     mask-composite:intersect}
 }
+/* шапка: ссылки на внутренние страницы */
+@media (max-width:1440px) and (min-width:1141px){.menu{gap:22px;font-size:14.5px}.hdr .wrap{gap:26px}}
+@media (max-width:1320px) and (min-width:1141px){.hdr .tel{display:none}}
+
+/* ===== Выпадающее меню «Каталог» ===== */
+.menu{align-self:stretch;align-items:center}
+.dd{display:flex;align-items:center;align-self:stretch;gap:2px}
+.dd-x{width:22px;height:22px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:6px;transition:transform .3s,background .2s}
+.dd-x svg{width:16px;height:16px}
+.dd.open .dd-x{transform:rotate(180deg)}
+.dd.open .dd-t{color:var(--wine)}
+.dd.open .dd-t::after{right:0}
+.dd-p{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 50px 70px -40px rgba(15,42,61,.45);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s,visibility 0s .3s;white-space:normal;font-size:15px}
+.dd.open .dd-p{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.hdr .dd-in.wrap{display:grid;height:auto;align-items:start;grid-template-columns:1fr 320px;gap:28px;padding-top:24px;padding-bottom:28px}
+.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.menu .dd-p a{padding:0}
+.menu .dd-p a::after{display:none}
+.menu .dd-p .dd-i{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;transition:background .2s}
+.dd.open .dd-i{animation:ddIn .45s cubic-bezier(.2,.8,.2,1) both}
+.dd-i:nth-child(2){animation-delay:.02s!important}.dd-i:nth-child(3){animation-delay:.04s!important}.dd-i:nth-child(4){animation-delay:.06s!important}.dd-i:nth-child(5){animation-delay:.08s!important}.dd-i:nth-child(6){animation-delay:.1s!important}.dd-i:nth-child(7){animation-delay:.12s!important}.dd-i:nth-child(8){animation-delay:.14s!important}.dd-i:nth-child(9){animation-delay:.16s!important}.dd-i:nth-child(10){animation-delay:.18s!important}.dd-i:nth-child(11){animation-delay:.2s!important}
+@keyframes ddIn{from{opacity:0;transform:translateY(8px)}}
+.dd-i:hover{background:var(--frost)}
+.dd-i .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--ice);color:var(--sea);display:grid;place-items:center;transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.dd-i:hover .ic{background:var(--wine);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.dd-i .ic svg{width:22px;height:22px}
+.dd-i b{display:block;font-size:15px;line-height:1.25;color:var(--navy);font-weight:700}
+.dd-i small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.3;margin-top:2px}
+.dd-i em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--muted);background:var(--ice);border-radius:999px;padding:2px 8px;transition:.2s}
+.dd-i:hover em{background:var(--wine-soft);color:var(--wine)}
+.menu .dd-p .dd-promo{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:20px;background:linear-gradient(160deg,var(--ocean),var(--ocean-d));color:#fff}
+.dd-promo .dd-k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.dd-promo b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.dd-promo>span:not(.dd-k){font-size:14px;color:#d9ecf8;font-weight:500;line-height:1.5}
+.dd-promo i{font-style:normal;font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center;margin-top:6px}
+.dd-promo i svg{width:16px;height:16px;transition:transform .3s}
+.dd-promo:hover i svg{transform:translateX(5px)}
+.dd-promo .bear{position:absolute;right:-30px;bottom:-24px;width:170px;color:#fff;opacity:.08;transition:transform .8s}
+.dd-promo:hover .bear{transform:translate(-8px,-6px) rotate(-4deg)}
+.menu .dd-p .dd-mini{display:flex;gap:12px;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);transition:border-color .2s}
+.menu .dd-p .dd-mini:hover{border-color:var(--wine)}
+.dd-mini>svg{width:22px;height:22px;color:var(--wine);flex:none}
+.dd-mini b{display:block;font-size:14px;color:var(--navy);font-weight:700}
+.dd-mini small{font-size:12px;color:var(--muted);font-weight:500}
+@media (max-width:1140px){
+  .menu{align-self:auto}
+  .hdr.open .menu{align-items:stretch}
+  .dd.open .dd-t::after{right:100%}
+  .hdr.open .menu{max-height:calc(100svh - 84px);overflow:auto}
+  .dd{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+  .hdr.open .menu .dd-t{border-bottom:0}
+  .dd-x{width:44px;height:44px;background:var(--frost)}
+  .dd-x svg{width:20px;height:20px}
+  .dd-p{position:static;grid-column:1/-1;box-shadow:none;border:0;transform:none;display:none;opacity:1;visibility:visible;transition:none}
+  .dd.open .dd-p{display:block}
+  .hdr .dd-in.wrap{grid-template-columns:1fr;padding:0 0 14px}
+  .dd-grid{grid-template-columns:1fr 1fr}
+  .dd-side{display:none}
+  .hdr.open .menu .dd-p .dd-i{padding:8px;border-bottom:0;font-size:15px}
+  .dd-i small{display:none}
+  .dd-i .ic{width:34px;height:34px;border-radius:10px}
+  .dd-i .ic svg{width:18px;height:18px}
+  .dd-i b{font-size:14px}
+}
+@media (max-width:640px){.hdr.open .menu{max-height:calc(100svh - 70px)}.dd-i em{display:none}}
+@media (prefers-reduced-motion:reduce){.dd.open .dd-i{animation:none}}
+
+/* ===== Декор фона светлых блоков (добавляется скриптом в .deco) ===== */
+.has-deco{isolation:isolate}
+.has-deco>*:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.deco i{position:absolute;display:block}
+/* мягкие цветные пятна */
+.deco .bl{width:620px;height:620px;border-radius:50%;filter:blur(10px);animation:blob 18s ease-in-out infinite alternate}
+.deco .bl.a{background:radial-gradient(circle,rgba(26,150,224,.2),rgba(26,150,224,0) 65%)}
+.deco .bl.b{background:radial-gradient(circle,rgba(239,138,107,.17),rgba(239,138,107,0) 65%);animation-duration:22s;animation-direction:alternate-reverse}
+.deco .bl.c{background:radial-gradient(circle,rgba(55,179,154,.15),rgba(55,179,154,0) 65%);animation-duration:26s}
+@keyframes blob{to{translate:60px -40px;scale:1.12}}
+/* волнистые линии */
+.deco .wl{width:900px;height:260px;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.deco .wl svg{width:200%;height:100%;animation:wv 40s linear infinite}
+.deco .wl path{fill:none;stroke:#bed4e1;stroke-width:1.4}
+/* сетка точек */
+.deco .dt{width:240px;height:240px;background:radial-gradient(circle,#b4cbd8 1.7px,transparent 2px) 0 0/18px 18px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);animation:fl 9s ease-in-out infinite}
+/* кольца и пузырьки */
+.deco .rg{border-radius:50%;border:1.5px solid rgba(44,127,176,.18);animation:bob2 7s ease-in-out infinite}
+.deco .rg.w{border-color:rgba(156,40,53,.16)}
+.deco .rg.f{background:rgba(44,127,176,.07);border:0}
+@keyframes bob2{50%{transform:translateY(-16px)}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+/* водяной знак-медведь */
+.deco .br{width:520px;color:var(--navy);opacity:.05}
+.deco .br svg{width:100%;height:auto;display:block}
+.deco .br path{fill:currentColor}
+/* рыбки */
+.deco .fs{width:46px;height:30px;color:rgba(44,127,176,.22);animation:swim2 14s ease-in-out infinite}
+.deco .fs svg{width:100%;height:100%}
+@keyframes swim2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-12px)}}
+.deco.soft{opacity:.7}
+@media (max-width:640px){.deco .bl{width:380px;height:380px}.deco .br{width:300px}.deco .wl{width:600px;height:180px}.deco .dt{width:160px;height:160px}}
+@media (prefers-reduced-motion:reduce){.deco i,.deco svg{animation:none!important}}
+/* --- кнопки без «прыжков» --- */
+.btn{translate:none!important}
+.hdr .btn:hover,.hdr .btn:active{transform:none}
+.hdr .btn-wine{animation:none}
+
+/* --- футер без белой полосы --- */
+footer{margin-top:0}
+
+/* --- фоны светлых блоков (класс ставит скрипт) --- */
+body{background:#f5f8fb}
+.bgv1,.bgv2,.bgv3,.bgv4,.bgv5{background-color:#f5f8fb!important}
+.bgv1{background-image:radial-gradient(ellipse 45% 40% at 85% 45%,rgba(26,150,224,.09),transparent 100%)!important}
+.bgv2{background-image:radial-gradient(ellipse 40% 40% at 12% 55%,rgba(239,138,107,.08),transparent 100%)!important}
+.bgv3{background-image:radial-gradient(ellipse 45% 40% at 80% 55%,rgba(55,179,154,.08),transparent 100%)!important}
+.bgv4{background-image:radial-gradient(ellipse 40% 38% at 20% 45%,rgba(26,150,224,.08),transparent 100%),radial-gradient(ellipse 35% 35% at 85% 60%,rgba(239,138,107,.06),transparent 100%)!important}
+.bgv5{background-image:radial-gradient(ellipse 45% 40% at 70% 50%,rgba(156,40,53,.05),transparent 100%)!important}
+
+
 </style>
 </head>
 <body>
@@ -576,6 +700,10 @@ body.lock{overflow:hidden}
     <pattern id="topo" width="240" height="120" patternUnits="userSpaceOnUse">
       <path d="M0 20c40-16 80-16 120 0s80 16 120 0M0 50c40-16 80-16 120 0s80 16 120 0M0 80c40-16 80-16 120 0s80 16 120 0M0 110c40-16 80-16 120 0s80 16 120 0" fill="none" stroke="#c9dbe5" stroke-width="1"/>
     </pattern>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-4-13-4 2-6 6-6 9-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h7"/></g></symbol>
+<symbol id="i-shell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C6 21 3 16 3 12a9 9 0 0118 0c0 4-3 9-9 9z"/><path d="M12 21V6M12 21l-6-12M12 21l6-12M12 21L3.5 13M12 21l8.5-8"/></g></symbol>
+<symbol id="i-caviar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3"/><circle cx="15.5" cy="8" r="3"/><circle cx="12" cy="15" r="3"/><circle cx="18" cy="15.5" r="2.5"/><circle cx="6" cy="16" r="2.5"/></g></symbol>
   </defs>
 </svg>
 
@@ -588,17 +716,38 @@ body.lock{overflow:hidden}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="#" class="logo" aria-label="Северная Волна — на главную">
+    <a href="index.html" class="logo" aria-label="Северная Волна — на главную">
       <svg class="bear" viewBox="0 0 69 55"><use href="#bear"/></svg>
       <span class="logo-t">Северная Волна<small>Производственная компания</small></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#catalog">Каталог</a>
-      <a href="#path">Как мы работаем</a>
-      <a href="#services">Услуги</a>
-      <a href="#geo">Доставка</a>
-      <a href="#blog">Статьи</a>
-      <a href="#contacts">Контакты</a>
+      <div class="dd" id="dd">
+        <a href="catalog.html" class="dd-t">Каталог</a><button class="dd-x" type="button" aria-label="Открыть категории каталога" aria-expanded="false" aria-controls="dd-p"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-p" id="dd-p"><div class="wrap dd-in">
+          <div class="dd-grid">
+          <a class="dd-i" href="catalog.html#chilled"><span class="ic"><svg><use href="#i-fish"/></svg></span><span><b>Филе охлаждённое</b><small>Форель, лосось</small></span><em>4</em></a>
+          <a class="dd-i" href="catalog.html#frozen"><span class="ic"><svg><use href="#i-snow"/></svg></span><span><b>Филе замороженное</b><small>Треска, судак, палтус</small></span><em>18</em></a>
+          <a class="dd-i" href="catalog.html#whole"><span class="ic"><svg><use href="#i-fish"/></svg></span><span><b>Рыба охл. и с/м</b><small>Тушки, потрошёная</small></span><em>15</em></a>
+          <a class="dd-i" href="catalog.html#salted"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span><b>Рыба слабосолёная</b><small>Ручной посол</small></span><em>10</em></a>
+          <a class="dd-i" href="catalog.html#cold"><span class="ic"><svg><use href="#i-wind"/></svg></span><span><b>Холодного копчения</b><small>Натуральный дым</small></span><em>17</em></a>
+          <a class="dd-i" href="catalog.html#hot"><span class="ic"><svg><use href="#i-flame"/></svg></span><span><b>Горячего копчения</b><small>Своя коптильня</small></span><em>17</em></a>
+          <a class="dd-i" href="catalog.html#herring"><span class="ic"><svg><use href="#i-box"/></svg></span><span><b>Пресервы из сельди</b><small>В заливках</small></span><em>6</em></a>
+          <a class="dd-i" href="catalog.html#sea"><span class="ic"><svg><use href="#i-shell"/></svg></span><span><b>Морепродукты</b><small>Креветки, мидии, гребешок</small></span><em>25</em></a>
+          <a class="dd-i" href="catalog.html#caviar"><span class="ic"><svg><use href="#i-caviar"/></svg></span><span><b>Икра</b><small>Лососевая с/с</small></span><em>2</em></a>
+          <a class="dd-i" href="catalog.html#kelp"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span><b>Морская капуста</b><small>Салат овощной</small></span><em>1</em></a>
+          <a class="dd-i" href="catalog.html#asia"><span class="ic"><svg><use href="#i-chef"/></svg></span><span><b>Паназиатская кухня</b><small>Всё для суши</small></span><em>54</em></a>
+          </div>
+          <div class="dd-side">
+            <a class="dd-promo" href="catalog.html"><span class="dd-k">200+ позиций</span><b>Весь каталог</b><span>Цены за кг, поиск и фильтры. Собирайте список и отправляйте одной заявкой.</span><i>Открыть каталог <svg><use href="#i-ar"/></svg></i><svg class="bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg></a>
+            <a class="dd-mini" href="services.html"><svg><use href="#i-knife"/></svg><span><b>Нарезка под техкарты</b><small>Сделаем продукт по вашему ТЗ</small></span></a>
+          </div>
+        </div></div>
+      </div>
+      <a href="services.html">Услуги</a>
+      <a href="delivery.html">Условия работы</a>
+      <a href="about.html">О компании</a>
+      <a href="blog.html">Статьи</a>
+      <a href="contacts.html">Контакты</a>
     </nav>
     <div class="hdr-cta">
       <a class="tel" href="tel:+79111489999">+7 (911) 148-99-99<small>Отдел продаж</small></a>
@@ -694,18 +843,18 @@ body.lock{overflow:hidden}
         <div class="kicker"><svg><use href="#wave-k"/></svg>Каталог продукции</div>
         <h2>Всё для рыбного <i>раздела</i> меню</h2>
       </div>
-      <a class="btn btn-out" href="#">Весь каталог <svg><use href="#i-ar"/></svg></a>
+      <a class="btn btn-out" href="catalog.html">Весь каталог <svg><use href="#i-ar"/></svg></a>
     </div>
     <div class="cat-grid">
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">01</span><div class="body"><div><h3>Филе охлаждённое</h3><p>Лосось, форель, треска, судак</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">02</span><div class="body"><div><h3>Филе замороженное</h3><p>Шоковая заморозка, вакуум</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">03</span><div class="body"><div><h3>Рыба слабосолёная</h3><p>Ручной посол без консервантов</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">04</span><div class="body"><div><h3>Холодного копчения</h3><p>Натуральный дым</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">05</span><div class="body"><div><h3>Горячего копчения</h3><p>Собственная коптильня</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">06</span><div class="body"><div><h3>Пресервы из сельди</h3><p>Филе сельди в заливках</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog7.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">07</span><div class="body"><div><h3>Морепродукты</h3><p>Креветки, мидии, кальмар</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog8.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">08</span><div class="body"><div><h3>Икра</h3><p>Красная икра и деликатесы</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
-      <a class="card rv" href="#"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog9.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">09</span><div class="body"><div><h3>Паназиатская кухня</h3><p>Соусы, нори, имбирь, васаби</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#chilled"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">01</span><div class="body"><div><h3>Филе охлаждённое</h3><p>Лосось, форель, треска, судак</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#frozen"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">02</span><div class="body"><div><h3>Филе замороженное</h3><p>Шоковая заморозка, вакуум</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#salted"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">03</span><div class="body"><div><h3>Рыба слабосолёная</h3><p>Ручной посол без консервантов</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#cold"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">04</span><div class="body"><div><h3>Холодного копчения</h3><p>Натуральный дым</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#hot"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">05</span><div class="body"><div><h3>Горячего копчения</h3><p>Собственная коптильня</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#herring"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">06</span><div class="body"><div><h3>Пресервы из сельди</h3><p>Филе сельди в заливках</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#sea"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog7.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">07</span><div class="body"><div><h3>Морепродукты</h3><p>Креветки, мидии, кальмар</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#caviar"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog8.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">08</span><div class="body"><div><h3>Икра</h3><p>Красная икра и деликатесы</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
+      <a class="card rv" href="catalog.html#asia"><img src="https://nordwave.ru/wp-content/uploads/2023/12/catalog9.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">09</span><div class="body"><div><h3>Паназиатская кухня</h3><p>Соусы, нори, имбирь, васаби</p></div><span class="go"><svg><use href="#i-ard"/></svg></span></div></a>
     </div>
     <div class="cat-note rv">
       <span class="pdf"><svg><use href="#i-chef"/></svg></span>
@@ -885,13 +1034,13 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="cat-head" style="margin-bottom:0">
       <div><div class="kicker"><svg><use href="#wave-k"/></svg>Полезное</div><h2>Статьи для шефов <i>и закупщиков</i></h2></div>
-      <a class="btn btn-out" href="#">Все статьи <svg><use href="#i-ar"/></svg></a>
+      <a class="btn btn-out" href="blog.html">Все статьи <svg><use href="#i-ar"/></svg></a>
     </div>
     <div class="posts">
-      <a class="post rv" href="#"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhie-moreprodukty-u-gavani.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Как выбрать надёжного поставщика рыбы и морепродуктов</h3><span>Читать →</span></div></a>
-      <a class="post rv" href="#"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/KHolodnoe-i-goryachee-kopchenie-ryby.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Холодное и горячее копчение рыбы: в чём разница</h3><span>Читать →</span></div></a>
-      <a class="post rv" href="#"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhaya-i-zamorozhennaya-ryba_-kontrast-tekstur.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Охлаждённая или замороженная рыба: что выбрать</h3><span>Читать →</span></div></a>
-      <a class="post rv" href="#"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhaya-rybnaya-fileyka-s-limonom-i-travami.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>25 сентября 2026</time><h3>Как выбрать качественное рыбное филе</h3><span>Читать →</span></div></a>
+      <a class="post rv" href="article.html"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhie-moreprodukty-u-gavani.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Как выбрать надёжного поставщика рыбы и морепродуктов</h3><span>Читать →</span></div></a>
+      <a class="post rv" href="article.html"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/KHolodnoe-i-goryachee-kopchenie-ryby.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Холодное и горячее копчение рыбы: в чём разница</h3><span>Читать →</span></div></a>
+      <a class="post rv" href="article.html"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhaya-i-zamorozhennaya-ryba_-kontrast-tekstur.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>12 октября 2026</time><h3>Охлаждённая или замороженная рыба: что выбрать</h3><span>Читать →</span></div></a>
+      <a class="post rv" href="article.html"><div class="ph"><img src="https://nordwave.ru/wp-content/uploads/2026/09/Svezhaya-rybnaya-fileyka-s-limonom-i-travami.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><time>25 сентября 2026</time><h3>Как выбрать качественное рыбное филе</h3><span>Читать →</span></div></a>
     </div>
   </div>
 </section>
@@ -926,10 +1075,13 @@ body.lock{overflow:hidden}
             <div class="fi"><label for="f1">Имя</label><input id="f1" name="name" placeholder="Как к вам обращаться" required></div>
             <div class="fi"><label for="f2">Телефон</label><input id="f2" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
           </div>
-          <div class="fi"><label for="f3">Компания</label><input id="f3" name="company" placeholder="Ресторан, магазин, сеть…"></div>
+          <div class="r2">
+            <div class="fi"><label for="f5">E-mail</label><input id="f5" name="email" type="email" placeholder="name@company.ru" required autocomplete="email"></div>
+            <div class="fi"><label for="f3">Компания</label><input id="f3" name="company" placeholder="Ресторан, магазин, сеть…"></div>
+          </div>
           <div class="fi"><label for="f4">Комментарий</label><textarea id="f4" name="msg" placeholder="Позиции, объёмы, периодичность"></textarea></div>
           <button class="btn btn-wine" type="submit">Отправить заявку <svg><use href="#i-ar"/></svg></button>
-          <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки персональных данных</a>.</p>
+          <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
           <div class="ok" id="ok">Спасибо! Заявка отправлена — скоро свяжемся с вами.</div>
         </form>
       </div>
@@ -942,14 +1094,14 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="f-top">
       <div>
-        <a href="#" class="logo"><svg class="bear" viewBox="0 0 69 55" style="color:#fff"><use href="#bear"/></svg><span class="logo-t">Северная Волна<small>Производственная компания</small></span></a>
+        <a href="index.html" class="logo"><svg class="bear" viewBox="0 0 69 55" style="color:#fff"><use href="#bear"/></svg><span class="logo-t">Северная Волна<small>Производственная компания</small></span></a>
         <p>Производство и поставка свежей рыбы и морепродуктов для бизнеса Санкт-Петербурга с 2008 года.</p>
       </div>
-      <div><h4>Каталог</h4><ul><li><a href="#">Рыба</a></li><li><a href="#">Икра</a></li><li><a href="#">Морепродукты</a></li><li><a href="#">Морская капуста</a></li><li><a href="#">Паназиатская кухня</a></li></ul></div>
-      <div><h4>Компания</h4><ul><li><a href="#services">Услуги</a></li><li><a href="#">О нас</a></li><li><a href="#blog">Статьи</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+      <div><h4>Каталог</h4><ul><li><a href="catalog.html#chilled">Рыба</a></li><li><a href="catalog.html#caviar">Икра</a></li><li><a href="catalog.html#sea">Морепродукты</a></li><li><a href="catalog.html#kelp">Морская капуста</a></li><li><a href="catalog.html#asia">Паназиатская кухня</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="services.html">Услуги</a></li><li><a href="about.html">О нас</a></li><li><a href="blog.html">Статьи</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="delivery.html">Условия работы</a></li></ul></div>
       <div><h4>Реквизиты</h4><ul><li>ООО «ПК «Северная Волна»</li><li>ИНН 4703154611</li><li>КПП 470301001</li><li>ОГРН 1184704002878</li></ul></div>
     </div>
-    <div class="f-bot"><span>© 2008–2026 ООО «ПК «Северная Волна»</span><a href="#">Политика конфиденциальности</a></div>
+    <div class="f-bot"><span>© 2008–2026 ООО «ПК «Северная Волна»</span><a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
@@ -1019,10 +1171,13 @@ body.lock{overflow:hidden}
           <div class="fi"><label for="m1">Имя</label><input id="m1" name="name" placeholder="Как к вам обращаться" required></div>
           <div class="fi"><label for="m2">Телефон</label><input id="m2" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
         </div>
-        <div class="fi"><label for="m3">Компания</label><input id="m3" name="company" placeholder="Ресторан, магазин, сеть…"></div>
+        <div class="r2">
+          <div class="fi"><label for="m5">E-mail</label><input id="m5" name="email" type="email" placeholder="name@company.ru" required autocomplete="email"></div>
+          <div class="fi"><label for="m3">Компания</label><input id="m3" name="company" placeholder="Ресторан, магазин, сеть…"></div>
+        </div>
         <div class="fi"><label for="m4">Комментарий</label><textarea id="m4" name="msg" placeholder="Позиции, объёмы, периодичность"></textarea></div>
         <button class="btn btn-wine" type="submit">Отправить заявку <svg><use href="#i-ar"/></svg></button>
-        <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки персональных данных</a>.</p>
+        <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
       </form>
       <div class="m-done">
         <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
@@ -1079,11 +1234,6 @@ body.lock{overflow:hidden}
         c.style.transform='perspective(900px) rotateX('+(-y*k)+'deg) rotateY('+(x*k)+'deg) translateY(-4px)'});
       c.addEventListener('mouseleave',()=>{c.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';c.style.transform=''});
     });
-    /* magnetic buttons */
-    $$('.btn').forEach(b=>{
-      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.12)+'px '+((e.clientY-r.top-r.height/2)*.25)+'px'});
-      b.addEventListener('mouseleave',()=>b.style.translate='');
-    });
   }
 
   /* smooth FAQ */
@@ -1113,6 +1263,40 @@ body.lock{overflow:hidden}
     e.preventDefault(); // TODO: подключить отправку заявки на почту / в CRM
     mm.classList.add('done');e.target.reset();
   });
+})();
+</script>
+<script>
+/* Выпадающее меню «Каталог» */
+(function(){
+const dd=document.getElementById('dd');if(!dd)return;const x=dd.querySelector('.dd-x'),hdr=document.getElementById('hdr');let t;
+const desk=()=>matchMedia('(min-width:1141px)').matches;
+const set=o=>{dd.classList.toggle('open',o);x.setAttribute('aria-expanded',o)};
+dd.addEventListener('mouseenter',()=>{if(desk()){clearTimeout(t);t=setTimeout(()=>set(true),60)}});
+dd.addEventListener('mouseleave',()=>{if(desk()){clearTimeout(t);t=setTimeout(()=>set(false),200)}});
+x.addEventListener('click',e=>{e.stopPropagation();set(!dd.classList.contains('open'))});
+dd.addEventListener('focusout',e=>{if(desk()&&!dd.contains(e.relatedTarget))set(false)});
+document.addEventListener('click',e=>{if(desk()&&!dd.contains(e.target))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);x.focus()}});
+dd.querySelectorAll('.dd-p a').forEach(a=>a.addEventListener('click',()=>{set(false);hdr&&hdr.classList.remove('open')}));
+})();
+/* Декор фона: пятна, волны, точки, кольца — только на светлых блоках без собственного фона */
+(function(){
+const W='<svg viewBox="0 0 1800 260" preserveAspectRatio="none"><path d="M0 40C150 10 300 10 450 40S750 70 900 40S1200 10 1350 40S1650 70 1800 40M0 90C150 60 300 60 450 90S750 120 900 90S1200 60 1350 90S1650 120 1800 90M0 140C150 110 300 110 450 140S750 170 900 140S1200 110 1350 140S1650 170 1800 140M0 190C150 160 300 160 450 190S750 220 900 190S1200 160 1350 190S1650 220 1800 190M0 240C150 210 300 210 450 240S750 270 900 240S1200 210 1350 240S1650 270 1800 240"/></svg>';
+const F='<svg viewBox="0 0 24 24"><path d="M2 12c3-5 10-6 15 0-5 6-12 5-15 0zM17 12l5-4v8z" fill="currentColor"/></svg>';
+const B='<svg viewBox="0 0 69 55"><use href="#bear"/></svg>';
+const V=[
+ `<i class="wl" style="right:-120px;bottom:30px">${W}</i><i class="dt" style="left:4%;top:60px"></i><i class="rg" style="width:90px;height:90px;right:8%;top:18%"></i><i class="rg f" style="width:18px;height:18px;right:14%;top:12%;animation-delay:-2s"></i>`,
+ `<i class="wl" style="left:-160px;top:40px;transform:scaleY(.7)">${W}</i><i class="fs" style="left:9%;bottom:16%">${F}</i>`,
+ `<i class="dt" style="right:5%;bottom:70px"></i><i class="wl" style="left:10%;top:-70px;transform:scaleY(.6) scaleX(-1)">${W}</i><i class="rg f" style="width:24px;height:24px;left:6%;top:30%;animation-delay:-4s"></i><i class="fs" style="right:12%;top:22%;transform:scaleX(-1);animation-delay:-6s">${F}</i>`
+];
+const light=el=>{const cs=getComputedStyle(el);if(cs.backgroundImage!=='none')return false;
+ const m=cs.backgroundColor.match(/\d+(\.\d+)?/g);if(!m)return true;const [r,g,b,a]=m.map(Number);if(a===0||m.length===4&&a===0)return true;return (r+g+b)/3>225};
+let k=0;
+document.querySelectorAll('main section, body > section, .clients').forEach(s=>{
+ if(s.querySelector(':scope > .deco, :scope > .topo, :scope > svg.topo')||s.classList.contains('promo')||s.offsetHeight<220||!light(s))return;
+ const d=document.createElement('div');d.className='deco';d.setAttribute('aria-hidden','true');
+ const cs=getComputedStyle(s).backgroundColor;if(!/255, 255, 255|rgba\(0, 0, 0, 0\)/.test(cs))d.classList.add('soft');else s.classList.add('bgv'+(k%5+1));
+ d.innerHTML=V[k++%V.length];s.classList.add('has-deco');s.prepend(d)});
 })();
 </script>
 </body>

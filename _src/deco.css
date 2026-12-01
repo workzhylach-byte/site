@@ -1,0 +1,35 @@
+
+/* ===== Декор фона светлых блоков (добавляется скриптом в .deco) ===== */
+.has-deco{isolation:isolate}
+.has-deco>*:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.deco i{position:absolute;display:block}
+/* мягкие цветные пятна */
+.deco .bl{width:620px;height:620px;border-radius:50%;filter:blur(10px);animation:blob 18s ease-in-out infinite alternate}
+.deco .bl.a{background:radial-gradient(circle,rgba(26,150,224,.2),rgba(26,150,224,0) 65%)}
+.deco .bl.b{background:radial-gradient(circle,rgba(239,138,107,.17),rgba(239,138,107,0) 65%);animation-duration:22s;animation-direction:alternate-reverse}
+.deco .bl.c{background:radial-gradient(circle,rgba(55,179,154,.15),rgba(55,179,154,0) 65%);animation-duration:26s}
+@keyframes blob{to{translate:60px -40px;scale:1.12}}
+/* волнистые линии */
+.deco .wl{width:900px;height:260px;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.deco .wl svg{width:200%;height:100%;animation:wv 40s linear infinite}
+.deco .wl path{fill:none;stroke:#bed4e1;stroke-width:1.4}
+/* сетка точек */
+.deco .dt{width:240px;height:240px;background:radial-gradient(circle,#b4cbd8 1.7px,transparent 2px) 0 0/18px 18px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);animation:fl 9s ease-in-out infinite}
+/* кольца и пузырьки */
+.deco .rg{border-radius:50%;border:1.5px solid rgba(44,127,176,.18);animation:bob2 7s ease-in-out infinite}
+.deco .rg.w{border-color:rgba(156,40,53,.16)}
+.deco .rg.f{background:rgba(44,127,176,.07);border:0}
+@keyframes bob2{50%{transform:translateY(-16px)}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+/* водяной знак-медведь */
+.deco .br{width:520px;color:var(--navy);opacity:.05}
+.deco .br svg{width:100%;height:auto;display:block}
+.deco .br path{fill:currentColor}
+/* рыбки */
+.deco .fs{width:46px;height:30px;color:rgba(44,127,176,.22);animation:swim2 14s ease-in-out infinite}
+.deco .fs svg{width:100%;height:100%}
+@keyframes swim2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-12px)}}
+.deco.soft{opacity:.7}
+@media (max-width:640px){.deco .bl{width:380px;height:380px}.deco .br{width:300px}.deco .wl{width:600px;height:180px}.deco .dt{width:160px;height:160px}}
+@media (prefers-reduced-motion:reduce){.deco i,.deco svg{animation:none!important}}

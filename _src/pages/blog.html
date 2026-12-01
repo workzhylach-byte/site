@@ -1,0 +1,57 @@
+<!--title: Статьи для шефов и закупщиков — Северная Волна-->
+<!--desc: Полезные статьи о рыбе и морепродуктах: как выбрать поставщика и филе, чем отличаются холодное и горячее копчение, охлаждённая или замороженная рыба.-->
+<!--active: blog-->
+
+<section class="ph-hero">
+  <div class="bgimg"><img src="https://images.unsplash.com/photo-1790777718816-731058be512f?auto=format&fit=crop&w=1600&q=80" alt="" onerror="this.remove()"></div>
+  <svg class="wm bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg>
+  <div class="wrap">
+    <nav class="crumbs fu d1"><a href="index.html">Главная</a><span>/</span>Статьи</nav>
+    <h1><span class="ln"><span>Полезное</span></span><span class="ln"><span>для <i>шефов и закупщиков</i></span></span></h1>
+    <p class="sub fu d2">Разбираемся в рыбе профессионально: как выбирать, хранить и закупать так, чтобы блюдо получалось стабильным.</p>
+  </div>
+  {WAVES}
+</section>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <a class="feat-post rv" href="article.html">
+      <div class="ph"><img src="{IMG}2026/09/KHolodnoe-i-goryachee-kopchenie-ryby.webp" alt="" onerror="this.remove()"></div>
+      <div class="c">
+        <time>Технологии · 13 октября 2026</time>
+        <h2 class="nosplit">Холодное и горячее копчение рыбы: технологии и особенности</h2>
+        <p>Температура, время, текстура и сроки хранения — что важно знать, выбирая копчёную рыбу для меню и витрины.</p>
+        <span class="more">Читать статью <svg><use href="#i-ar"/></svg></span>
+      </div>
+    </a>
+
+    <div class="cat-bar2" style="margin:70px 0 0">
+      <div class="topics flt" id="topics">
+        <label><input type="radio" name="tp" value="all" checked><span>Все темы</span></label>
+        <label><input type="radio" name="tp" value="choose"><span>Выбор продукта</span></label>
+        <label><input type="radio" name="tp" value="buy"><span>Для закупщиков</span></label>
+        <label><input type="radio" name="tp" value="tech"><span>Технологии</span></label>
+      </div>
+    </div>
+    <div class="posts p3" id="plist" style="margin-top:30px">
+      <a class="post rv" data-t="buy" href="article.html"><div class="ph"><img src="{IMG}2026/09/Svezhie-moreprodukty-u-gavani.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><div class="meta"><span class="tg">Для закупщиков</span><span class="rt">6 мин</span></div><h3>Как выбрать надёжного поставщика рыбы и морепродуктов</h3><p class="ex">Документы, логистика, стабильность качества — чек-лист для проверки поставщика.</p><time>13 октября 2026</time></div></a>
+      <a class="post rv" data-t="choose" href="article.html"><div class="ph"><img src="{IMG}2026/09/Svezhaya-i-zamorozhennaya-ryba_-kontrast-tekstur.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><div class="meta"><span class="tg">Выбор продукта</span><span class="rt">5 мин</span></div><h3>Охлаждённая или замороженная рыба: что лучше выбрать?</h3><p class="ex">Когда важна свежесть, а когда — запас и стабильная себестоимость.</p><time>13 октября 2026</time></div></a>
+      <a class="post rv" data-t="choose" href="article.html"><div class="ph"><img src="{IMG}2026/09/Svezhaya-rybnaya-fileyka-s-limonom-i-travami.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><div class="meta"><span class="tg">Выбор продукта</span><span class="rt">4 мин</span></div><h3>Как выбрать качественное рыбное филе: признаки свежести</h3><p class="ex">Цвет, запах, упругость и упаковка — на что смотреть при приёмке.</p><time>25 сентября 2026</time></div></a>
+      <a class="post rv hide-on-all" data-t="tech" href="article.html" style="display:none"><div class="ph"><img src="{IMG}2026/09/KHolodnoe-i-goryachee-kopchenie-ryby.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="c"><div class="meta"><span class="tg">Технологии</span><span class="rt">7 мин</span></div><h3>Холодное и горячее копчение рыбы: технологии и особенности</h3><p class="ex">Температура, время, текстура и сроки хранения.</p><time>13 октября 2026</time></div></a>
+    </div>
+
+    <div class="qa-strip rv">
+      <svg class="bear" viewBox="0 0 69 55"><use href="#bear"/></svg>
+      <div><b>Есть вопрос о продукте?</b><p>Наши технологи помогут с выбором, хранением и подачей.</p></div>
+      <a class="btn btn-wine" href="#" data-modal data-topic="Консультация">Спросить технолога <svg><use href="#i-ar"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!--script-->
+(function(){
+const posts=[...document.querySelectorAll('#plist .post')];
+document.getElementById('topics').addEventListener('change',e=>{const t=e.target.value;
+ posts.forEach((p,i)=>{const show=t==='all'?!p.classList.contains('hide-on-all'):p.dataset.t===t;
+  p.style.display=show?'':'none';if(show){p.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:450,delay:i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}})});
+})();

@@ -1,0 +1,131 @@
+<!--title: Каталог рыбы и морепродуктов оптом — Северная Волна-->
+<!--desc: Оптовый каталог: филе лосося и форели, рыба слабой соли и копчения, морепродукты, икра, пресервы. Цены за кг, доставка по Санкт-Петербургу и Ленобласти.-->
+<!--active: catalog-->
+
+<section class="ph-hero ph-sm">
+  <div class="bgimg"><img src="https://images.unsplash.com/photo-1763062550082-2c9f94096abb?auto=format&fit=crop&w=1600&q=80" alt="" onerror="this.remove()"></div>
+  <svg class="wm bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg>
+  <div class="wrap">
+    <nav class="crumbs fu d1"><a href="index.html">Главная</a><span>/</span>Каталог</nav>
+    <h1><span class="ln"><span>Каталог</span></span><span class="ln"><span>для <i>профессионалов</i></span></span></h1>
+    <p class="sub fu d2">Всё для рыбного раздела меню. Собирайте позиции в список и отправляйте менеджеру одной заявкой.</p>
+    <div class="ph-chips fu d3">
+      <span><svg><use href="#i-layers"/></svg><b id="hc-n">160+</b>&nbsp;позиций</span>
+      <span><svg><use href="#i-fish"/></svg>11 категорий</span>
+      <span><svg><use href="#i-truck"/></svg>Бесплатная доставка</span>
+    </div>
+  </div>
+  {WAVES}
+</section>
+
+<section class="cat-sec">
+  <div class="wrap cat-layout">
+    <aside class="cat-side" aria-label="Фильтры каталога">
+      <label class="srch"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Лосось, креветка, х/к…" aria-label="Поиск по каталогу"></label>
+      <div class="side-box">
+        <h4>Категории</h4>
+        <div class="clist" id="clist" role="tablist"></div>
+      </div>
+      <div class="side-box">
+        <h4>Показать</h4>
+        <div class="tgl">
+          <label><input type="checkbox" id="f-new"><span class="sw"></span>Новинки</label>
+          <label><input type="checkbox" id="f-sale"><span class="sw"></span>Акции</label>
+          <label><input type="checkbox" id="f-prem"><span class="sw"></span>Премиум-линейка</label>
+        </div>
+      </div>
+      <div class="side-help">
+        <svg class="bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg>
+        <b>Не нашли позицию?</b>
+        <p>Подберём или сделаем по вашему ТЗ.</p>
+        <a class="btn btn-white" href="#" data-modal data-topic="Консультация">Спросить менеджера</a>
+      </div>
+    </aside>
+
+    <div class="cat-main">
+      <div class="cat-banner" id="cbanner"></div>
+      <div class="cat-main-h">
+        <div><h2 class="nosplit" id="ctitle">Весь каталог</h2><span class="count-l" id="cnt"></span></div>
+        <select class="sel" id="sort" aria-label="Сортировка">
+          <option value="">По категориям</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+          <option value="az">По алфавиту</option>
+        </select>
+      </div>
+      <div class="note-strip"><svg><use href="#i-info"/></svg><span>Цены в рублях, ориентировочные — за кг, 100 г или упаковку, как указано у позиции. Наличие и фасовку подтверждает менеджер.</span></div>
+      <div id="groups"></div>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 69 55"><use href="#bear"/></svg>
+        <b>Ничего не нашли</b>
+        <p>Попробуйте другое слово — или опишите, что нужно, и мы подберём.</p>
+        <a class="btn btn-wine" href="#" data-modal data-topic="Консультация">Подобрать позицию</a>
+      </div>
+      <details class="legend-box">
+        <summary>Словарь сокращений в названиях<i></i></summary>
+        <div class="lg-grid" id="lg"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="promo-in" style="--pbg:url('{IMG}2023/12/parallax.jpg');min-height:380px">
+    <div class="wrap">
+      <div class="big10">−10%<span>−10%</span></div>
+      <div>
+        <h2>Скидка на первый заказ свежей рыбы</h2>
+        <p>Попробуйте качество «Северной Волны» на своей кухне — с выгодой.</p>
+        <small>Условия акции уточняйте у менеджера</small>
+      </div>
+      <a class="btn btn-white" href="#" data-modal>Сделать заказ <svg><use href="#i-ar"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!--script-->
+(function(){
+const C=NW_CATS,P=NW_PRODUCTS,I=NW_IMG,A=NW_ABBR,$=s=>document.querySelector(s);
+const ASIA=C.find(c=>c.onRequest);
+$('#hc-n').textContent=(P.length+ASIA.onRequest)+'';
+const st={cat:'all',q:'',new:0,sale:0,prem:0,sort:''};
+const cnt=id=>id==='all'?P.length+ASIA.onRequest:(C.find(c=>c.id===id).onRequest||P.filter(p=>p.c===id).length);
+const word=n=>n%10===1&&n%100!==11?'позиция':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'позиции':'позиций');
+const cl=$('#clist');
+cl.innerHTML=[{id:'all',n:'Все товары',ic:'i-layers'}].concat(C).map(c=>`<button role="tab" data-c="${c.id}" class="${c.id==='all'?'on':''}"><span class="ic"><svg><use href="#${c.ic}"/></svg></span><span class="nm">${c.n}</span><em>${cnt(c.id)}</em></button>`).join('');
+$('#lg').innerHTML=Object.keys(A).map(k=>`<div><b>${k}</b>${A[k]}</div>`).join('');
+const asia=`<div class="panasia"><div class="pa-big"><b>Ассортимент для суши-баров и паназиатских кухонь</b><p>54 позиции: соусы, нори, имбирь, васаби, рис, панировки и расходники. Пришлём актуальный список с ценами под ваш формат.</p><a class="btn btn-wine" href="#" data-modal data-topic="Заказ" data-msg="Пришлите ассортимент паназиатской кухни" style="align-self:flex-start">Запросить ассортимент <svg><use href="#i-ar"/></svg></a></div><div class="pa-ph"><img src="https://images.unsplash.com/photo-1782359853808-83289099de7c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" onerror="this.remove()"><div class="pa-list"><span>Соусы</span><span>Нори</span><span>Имбирь</span><span>Васаби</span><span>Рис</span><span>Панировки</span></div></div></div>`;
+function draw(){
+ const q=st.q.trim().toLowerCase(),filt=q||st.new||st.sale||st.prem;
+ const list=P.filter(p=>(st.cat==='all'||p.c===st.cat)&&(!q||p.n.toLowerCase().includes(q))&&(!st.new||p.f.includes('new'))&&(!st.sale||p.f.includes('sale'))&&(!st.prem||/ПРЕМИУМ/.test(p.n)));
+ const cat=C.find(c=>c.id===st.cat);
+ $('#ctitle').textContent=cat?cat.n:'Весь каталог';
+ $('#cbanner').innerHTML=cat?`<img src="${NW_SRC(cat.img,1600)}" alt="" onerror="this.remove()"><div><span>${String(C.indexOf(cat)+1).padStart(2,'0')} · категория</span><p>${cat.d}</p></div>`:'';
+ $('#cbanner').classList.toggle('on',!!cat);
+ let h='',shown=list.length;
+ if(cat&&cat.onRequest){h=filt?'':asia;shown=filt?0:cat.onRequest}
+ else if(st.sort){const s={asc:(a,b)=>a.p-b.p,desc:(a,b)=>b.p-a.p,az:(a,b)=>a.n.localeCompare(b.n,'ru')}[st.sort];if(list.length)h=`<div class="pgrid">${list.slice().sort(s).map(NW.card).join('')}</div>`}
+ else{(cat?[cat]:C).forEach(c=>{
+   if(c.onRequest){if(!filt){h+=`<div class="cgroup"><div class="cg-row"><span class="ic"><svg><use href="#${c.ic}"/></svg></span><h3>${c.n}</h3><em>${c.onRequest} по запросу</em></div>${asia}</div>`}return}
+   const L=list.filter(p=>p.c===c.id);if(!L.length)return;
+   h+=`<div class="cgroup">${cat?'':`<div class="cg-row"><span class="ic"><svg><use href="#${c.ic}"/></svg></span><h3>${c.n}</h3><em>${L.length} ${word(L.length)}</em><button class="cg-more" data-go="${c.id}">Только эта категория →</button></div>`}<div class="pgrid">${L.map(NW.card).join('')}</div></div>`})}
+ $('#groups').innerHTML=h;
+ $('#empty').style.display=h?'none':'block';
+ if(!cat&&!filt&&!st.sort)shown+=ASIA.onRequest;
+ $('#cnt').textContent=(cat&&cat.onRequest&&!filt)?cat.onRequest+' позиции — список по запросу':shown+' '+word(shown);
+ NW.tilt&&0;
+}
+const go=id=>{st.cat=id;cl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===id));draw();
+ history.replaceState(null,'',id==='all'?location.pathname:'#'+id);
+ const m=document.querySelector('.cat-main');if(m.getBoundingClientRect().top<90)scrollTo({top:scrollY+m.getBoundingClientRect().top-110,behavior:'smooth'});
+ const b=cl.querySelector('.on');if(b&&innerWidth<1141)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
+cl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.c)});
+document.getElementById('groups').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+let to;$('#q').addEventListener('input',e=>{clearTimeout(to);to=setTimeout(()=>{st.q=e.target.value;draw()},150)});
+['new','sale','prem'].forEach(k=>$('#f-'+k).onchange=e=>{st[k]=e.target.checked;draw()});
+$('#sort').onchange=e=>{st.sort=e.target.value;draw()};
+const h0=location.hash.slice(1);if(C.some(c=>c.id===h0))st.cat=h0;
+cl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===st.cat));
+draw();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(C.some(c=>c.id===h)||!h)go(h||'all')});
+})();

@@ -1,0 +1,63 @@
+
+/* ===== Выпадающее меню «Каталог» ===== */
+.menu{align-self:stretch;align-items:center}
+.dd{display:flex;align-items:center;align-self:stretch;gap:2px}
+.dd-x{width:22px;height:22px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:6px;transition:transform .3s,background .2s}
+.dd-x svg{width:16px;height:16px}
+.dd.open .dd-x{transform:rotate(180deg)}
+.dd.open .dd-t{color:var(--wine)}
+.dd.open .dd-t::after{right:0}
+.dd-p{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 50px 70px -40px rgba(15,42,61,.45);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s,visibility 0s .3s;white-space:normal;font-size:15px}
+.dd.open .dd-p{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.hdr .dd-in.wrap{display:grid;height:auto;align-items:start;grid-template-columns:1fr 320px;gap:28px;padding-top:24px;padding-bottom:28px}
+.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.menu .dd-p a{padding:0}
+.menu .dd-p a::after{display:none}
+.menu .dd-p .dd-i{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;transition:background .2s}
+.dd.open .dd-i{animation:ddIn .45s cubic-bezier(.2,.8,.2,1) both}
+.dd-i:nth-child(2){animation-delay:.02s!important}.dd-i:nth-child(3){animation-delay:.04s!important}.dd-i:nth-child(4){animation-delay:.06s!important}.dd-i:nth-child(5){animation-delay:.08s!important}.dd-i:nth-child(6){animation-delay:.1s!important}.dd-i:nth-child(7){animation-delay:.12s!important}.dd-i:nth-child(8){animation-delay:.14s!important}.dd-i:nth-child(9){animation-delay:.16s!important}.dd-i:nth-child(10){animation-delay:.18s!important}.dd-i:nth-child(11){animation-delay:.2s!important}
+@keyframes ddIn{from{opacity:0;transform:translateY(8px)}}
+.dd-i:hover{background:var(--frost)}
+.dd-i .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--ice);color:var(--sea);display:grid;place-items:center;transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.dd-i:hover .ic{background:var(--wine);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.dd-i .ic svg{width:22px;height:22px}
+.dd-i b{display:block;font-size:15px;line-height:1.25;color:var(--navy);font-weight:700}
+.dd-i small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.3;margin-top:2px}
+.dd-i em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--muted);background:var(--ice);border-radius:999px;padding:2px 8px;transition:.2s}
+.dd-i:hover em{background:var(--wine-soft);color:var(--wine)}
+.menu .dd-p .dd-promo{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:20px;background:linear-gradient(160deg,var(--ocean),var(--ocean-d));color:#fff}
+.dd-promo .dd-k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.dd-promo b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.dd-promo>span:not(.dd-k){font-size:14px;color:#d9ecf8;font-weight:500;line-height:1.5}
+.dd-promo i{font-style:normal;font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center;margin-top:6px}
+.dd-promo i svg{width:16px;height:16px;transition:transform .3s}
+.dd-promo:hover i svg{transform:translateX(5px)}
+.dd-promo .bear{position:absolute;right:-30px;bottom:-24px;width:170px;color:#fff;opacity:.08;transition:transform .8s}
+.dd-promo:hover .bear{transform:translate(-8px,-6px) rotate(-4deg)}
+.menu .dd-p .dd-mini{display:flex;gap:12px;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);transition:border-color .2s}
+.menu .dd-p .dd-mini:hover{border-color:var(--wine)}
+.dd-mini>svg{width:22px;height:22px;color:var(--wine);flex:none}
+.dd-mini b{display:block;font-size:14px;color:var(--navy);font-weight:700}
+.dd-mini small{font-size:12px;color:var(--muted);font-weight:500}
+@media (max-width:1140px){
+  .menu{align-self:auto}
+  .hdr.open .menu{align-items:stretch}
+  .dd.open .dd-t::after{right:100%}
+  .hdr.open .menu{max-height:calc(100svh - 84px);overflow:auto}
+  .dd{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+  .hdr.open .menu .dd-t{border-bottom:0}
+  .dd-x{width:44px;height:44px;background:var(--frost)}
+  .dd-x svg{width:20px;height:20px}
+  .dd-p{position:static;grid-column:1/-1;box-shadow:none;border:0;transform:none;display:none;opacity:1;visibility:visible;transition:none}
+  .dd.open .dd-p{display:block}
+  .hdr .dd-in.wrap{grid-template-columns:1fr;padding:0 0 14px}
+  .dd-grid{grid-template-columns:1fr 1fr}
+  .dd-side{display:none}
+  .hdr.open .menu .dd-p .dd-i{padding:8px;border-bottom:0;font-size:15px}
+  .dd-i small{display:none}
+  .dd-i .ic{width:34px;height:34px;border-radius:10px}
+  .dd-i .ic svg{width:18px;height:18px}
+  .dd-i b{font-size:14px}
+}
+@media (max-width:640px){.hdr.open .menu{max-height:calc(100svh - 70px)}.dd-i em{display:none}}
+@media (prefers-reduced-motion:reduce){.dd.open .dd-i{animation:none}}
