@@ -9,7 +9,10 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 /* header */
 const hdr=$('#hdr');
 if(hdr){const sc=()=>hdr.classList.toggle('sc',scrollY>10);addEventListener('scroll',sc,{passive:true});sc();
-  $('#burger').onclick=()=>hdr.classList.toggle('open');}
+  const mmSet=o=>{hdr.classList.toggle('open',o);document.body.classList.toggle('lock',o);if(o)hdr.style.setProperty('--mmTop',Math.max(0,hdr.getBoundingClientRect().bottom)+'px')};
+  document.getElementById('burger').onclick=()=>mmSet(!hdr.classList.contains('open'));
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>mmSet(false)));
+  addEventListener('resize',()=>{if(innerWidth>1140&&hdr.classList.contains('open'))mmSet(false)});}
 
 
 /* карточка товара (каталог, похожие товары) */
