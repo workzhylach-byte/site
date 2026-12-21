@@ -59,6 +59,8 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/nw.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/forms.js"></script>
 </head>
 <body>
 <script src="assets/icons.js"></script>
@@ -69,7 +71,7 @@ DD_CATS = [('chilled','i-fish','Филе охлаждённое','Форель, 
  ('cold','i-wind','Холодного копчения','Натуральный дым',17),('hot','i-flame','Горячего копчения','Своя коптильня',17),
  ('herring','i-box','Пресервы из сельди','В заливках',6),('sea','i-shell','Морепродукты','Креветки, мидии, гребешок',25),
  ('caviar','i-caviar','Икра','Лососевая с/с',2),('kelp','i-leaf','Морская капуста','Салат овощной',1),
- ('asia','i-chef','Паназиатская кухня','Всё для суши',54)]
+ ('asia','i-chef','Паназиатская кухня','Соусы, рис и лапша',51)]
 
 def dropdown(on):
     items = '\n'.join(f'          <a class="dd-i" href="catalog.html#{c}"><span class="ic"><svg><use href="#{ic}"/></svg></span><span><b>{n}</b><small>{d}</small></span><em>{k}</em></a>' for c, ic, n, d, k in DD_CATS)
@@ -80,7 +82,7 @@ def dropdown(on):
 {items}
           </div>
           <div class="dd-side">
-            <a class="dd-promo" href="catalog.html"><span class="dd-k">200+ позиций</span><b>Весь каталог</b><span>Цены за кг, поиск и фильтры. Собирайте список и отправляйте одной заявкой.</span><i>Открыть каталог <svg><use href="#i-ar"/></svg></i><svg class="bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg></a>
+            <a class="dd-promo" href="catalog.html"><span class="dd-k">166 позиций</span><b>Весь каталог</b><span>Цены за кг, поиск и фильтры. Собирайте список и отправляйте одной заявкой.</span><i>Открыть каталог <svg><use href="#i-ar"/></svg></i><svg class="bear" viewBox="0 0 69 55" aria-hidden="true"><use href="#bear"/></svg></a>
             <a class="dd-mini" href="services.html"><svg><use href="#i-knife"/></svg><span><b>Нарезка под техкарты</b><small>Сделаем продукт по вашему ТЗ</small></span></a>
           </div>
         </div></div>
@@ -90,7 +92,7 @@ def header(active):
     menu = dropdown(active == 'catalog') + '\n' + '\n'.join(f'      <a href="{h}"{" class=\"on\" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, h, t in MENU if k != 'catalog')
     return f'''<div class="topbar">
   <div class="wrap">
-    <span><i class="dot"></i>Принимаем заказы: <b>Пн–Пт, 10:00–16:00</b></span>
+    <span><i class="dot"></i>Режим работы: <b>Пн–Пт, 07:00–18:00</b></span>
     <span>Санкт-Петербург и Ленинградская область · <a href="mailto:zkz@nordwave.ru"><b>zkz@nordwave.ru</b></a></span>
   </div>
 </div>
@@ -107,8 +109,8 @@ def header(active):
         <div class="mm-ct">
           <a href="tel:+79111489999"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Отдел продаж</small><b>+7 (911) 148-99-99</b></span></a>
           <a href="mailto:zkz@nordwave.ru"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Почта</small><b>zkz@nordwave.ru</b></span></a>
-          <div><span class="ic"><svg><use href="#i-clock"/></svg></span><span><small>Приём заказов</small><b>Пн–Пт, 10:00–16:00</b></span></div>
-          <a href="contacts.html"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Производство</small><b>г.п. им. Свердлова</b></span></a>
+          <div><span class="ic"><svg><use href="#i-clock"/></svg></span><span><small>Режим работы</small><b>Пн–Пт, 07:00–18:00</b></span></div>
+          <a href="contacts.html"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Производство</small><b>пгт им. Свердлова</b></span></a>
         </div>
         <div class="mm-soc">
           <a href="https://wa.me/79111489999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z" fill="currentColor"/></svg>WhatsApp</a>
@@ -140,11 +142,11 @@ FOOTER = '''<footer>
         <p>Производство и поставка свежей рыбы и морепродуктов для бизнеса Санкт-Петербурга с 2008 года.</p>
       </div>
       <div><h4>Каталог</h4><ul><li><a href="catalog.html#chilled">Рыба и филе</a></li><li><a href="catalog.html#caviar">Икра</a></li><li><a href="catalog.html#sea">Морепродукты</a></li><li><a href="catalog.html#kelp">Морская капуста</a></li><li><a href="catalog.html#asia">Паназиатская кухня</a></li></ul></div>
-      <div><h4>Клиентам</h4><ul><li><a href="delivery.html">Условия работы</a></li><li><a href="delivery.html#pay">Оплата и документы</a></li><li><a href="services.html">Переработка сырья</a></li><li><a href="services.html#tz">Продукция по ТЗ</a></li></ul></div>
-      <div><h4>Компания</h4><ul><li><a href="about.html">О компании</a></li><li><a href="blog.html">Статьи</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="privacy.html">Политика ПДн</a></li></ul></div>
+      <div><h4>Клиентам</h4><ul><li><a href="delivery.html">Условия работы</a></li><li><a href="delivery.html#pay">Оплата и документы</a></li><li><a href="services.html#processing">Переработка сырья</a></li><li><a href="services.html#tz">Продукция по ТЗ</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="about.html">О компании</a></li><li><a href="blog.html">Статьи</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="privacy.html">Политика обработки персональных данных</a></li></ul></div>
       <div><h4>Реквизиты</h4><ul><li>ООО «ПК «Северная Волна»</li><li>ИНН 4703154611</li><li>КПП 470301001</li><li>ОГРН 1184704002878</li></ul></div>
     </div>
-    <div class="f-bot"><span>© 2008–2026 ООО «ПК «Северная Волна»</span><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div class="f-bot"><span>© 2008–2026 ООО «ПК «Северная Волна»</span><a href="privacy.html">Политика обработки персональных данных</a></div>
   </div>
 </footer>
 '''
@@ -166,14 +168,14 @@ OVERLAYS = '''<div class="progress" id="progress"></div>
       <ul>
         <li><svg><use href="#i-check"/></svg>Ответим в рабочее время</li>
         <li><svg><use href="#i-check"/></svg>Подберём ассортимент под меню</li>
-        <li><svg><use href="#i-check"/></svg>Бесплатная доставка</li>
+        <li><svg><use href="#i-check"/></svg>Бесплатная доставка от 10 000 ₽</li>
       </ul>
       <a href="tel:+79111489999">+7 (911) 148-99-99</a>
     </div>
     <div class="m-main" id="m-main">
       <h3 id="m-title">Оставить заявку</h3>
-      <p>Заполните форму — менеджер свяжется с вами и ответит на вопросы.</p>
-      <form id="m-form">
+      <p>Подготовьте письмо и отправьте его из своей почты.</p>
+      <form id="m-form" method="dialog">
         <div class="fi"><label>Что вас интересует</label>
           <div class="chips">
             <label><input type="radio" name="mtopic" value="Заказ" checked><span>Заказ</span></label>
@@ -191,15 +193,13 @@ OVERLAYS = '''<div class="progress" id="progress"></div>
           <div class="fi"><label for="m3">Компания</label><input id="m3" name="company" placeholder="Ресторан, магазин, сеть…"></div>
         </div>
         <div class="fi"><label for="m4">Комментарий</label><textarea id="m4" name="msg" placeholder="Позиции, объёмы, периодичность"></textarea></div>
-        <button class="btn btn-wine" type="submit">Отправить заявку <svg><use href="#i-ar"/></svg></button>
-        <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
+        <label class="cons"><input type="checkbox" required name="consent"><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на заявку.</span></label>
+        <p class="cons"><a href="privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+        <button class="btn btn-wine" type="submit">Подготовить письмо <svg><use href="#i-ar"/></svg></button>
+        <div class="mail-preview" hidden aria-live="polite">Отправьте письмо на <b>zkz@nordwave.ru</b> из своей почты. Текст можно скопировать.
+          <textarea readonly aria-label="Текст письма"></textarea><a>Открыть почтовое приложение</a>
+        </div>
       </form>
-      <div class="m-done">
-        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
-        <h3>Заявка отправлена!</h3>
-        <p>Спасибо — менеджер свяжется с вами в ближайшее рабочее время.</p>
-        <button class="btn btn-out" data-close>Закрыть</button>
-      </div>
     </div>
   </div>
 </div>
@@ -212,7 +212,7 @@ OVERLAYS = '''<div class="progress" id="progress"></div>
     <div class="drw-f" id="drw-f">
       <div class="tot"><span>Ориентировочно</span><b id="drw-sum">0 ₽</b></div>
       <p class="hint">Это не оплата: менеджер проверит наличие, фасовку и пришлёт счёт.</p>
-      <form id="drw-form">
+      <form id="drw-form" method="dialog">
         <div class="r2">
           <div class="fi"><input name="name" placeholder="Имя" required aria-label="Имя"></div>
           <div class="fi"><input name="phone" type="tel" placeholder="Телефон" required aria-label="Телефон"></div>
@@ -221,10 +221,13 @@ OVERLAYS = '''<div class="progress" id="progress"></div>
           <div class="fi"><input name="email" type="email" placeholder="E-mail" required aria-label="E-mail" autocomplete="email"></div>
           <div class="fi"><input name="company" placeholder="Компания / ИНН" aria-label="Компания"></div>
         </div>
-        <button class="btn btn-wine" type="submit">Отправить менеджеру <svg><use href="#i-ar"/></svg></button>
-        <p class="cons">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки ПДн</a>.</p>
+        <label class="cons"><input type="checkbox" required name="consent"><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на заявку.</span></label>
+        <p class="cons"><a href="privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+        <button class="btn btn-wine" type="submit">Подготовить письмо <svg><use href="#i-ar"/></svg></button>
+        <div class="mail-preview" hidden aria-live="polite">Отправьте письмо на <b>zkz@nordwave.ru</b> из своей почты. Текст можно скопировать.
+          <textarea readonly aria-label="Текст письма"></textarea><a>Открыть почтовое приложение</a>
+        </div>
       </form>
-      <div class="done"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg><b style="font-family:var(--serif);font-size:24px;color:var(--navy)">Заявка отправлена</b><p style="color:var(--muted);margin-top:6px">Менеджер свяжется с вами в рабочее время.</p></div>
     </div>
   </aside>
 </div>
@@ -237,7 +240,7 @@ def build(src):
     body = body.replace('{IMG}', IMG).replace('{WAVES}', waves())
     html = (head(meta['title'], meta['desc']) + (header(meta.get('active', '')) if meta.get('bare') != '1' else '')
             + '<main>\n' + body.strip() + '\n</main>\n' + FOOTER + OVERLAYS
-            + '<script src="assets/catalog-data.js"></script>\n<script src="assets/nw.js"></script>\n'
+            + '<script src="assets/catalog-data.js?v=20261221"></script>\n<script src="assets/nw.js?v=20261221"></script>\n'
             + (f'<script>\n{script.strip()}\n</script>\n' if script.strip() else '') + '</body>\n</html>\n')
     (OUT / src.name).write_text(html)
     print(f'{src.name:18} {len(html)//1024} KB')
