@@ -17,7 +17,7 @@ if(hdr){const sc=()=>hdr.classList.toggle('sc',scrollY>10);addEventListener('scr
 
 /* карточка товара (каталог, похожие товары) */
 NW.card=(p,i=0)=>{const C=window.NW_CATS||[],c=C.find(x=>x.id===p.c)||{n:''},I=window.NW_IMG||'';const prem=/ПРЕМИУМ/.test(p.n),nm=p.n.replace(/ ?ПРЕМИУМ/,'');
- const tags=(p.f.includes('new')?'<span class="tag new">New</span>':'')+(p.f.includes('sale')?'<span class="tag sale">Sale</span>':'')+(prem?'<span class="tag prem">★ Премиум</span>':'');
+ const tags=(p.f.includes('new')?'<span class="tag new">Новинка</span>':'')+(p.f.includes('sale')?'<span class="tag sale">Акция</span>':'')+(prem?'<span class="tag prem">★ Премиум</span>':'');
  const ab=window.NW_ABBR?Object.keys(NW_ABBR).filter(k=>p.n.includes(k)&&k!=='ПРЕМИУМ').slice(0,4).map(k=>`<span title="${NW_ABBR[k]}">${k}</span>`).join(''):'';
  return `<article class="pc" style="animation-delay:${Math.min(i,12)*35}ms">
  <a class="pc-ph" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${window.NW_SRC?NW_SRC(p.img,600):I+p.img}" alt="" loading="lazy" onerror="this.remove()"><span class="tags">${tags}</span><span class="qv">Подробнее</span></a>
@@ -83,25 +83,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 
 /* modal */
 const m=$('#modal'),mm=$('#m-main');let last=null;
-NW.openModal=(msg,topic)=>{last=document.activeElement;mm.classList.remove('done');
-  if(msg!=null)$('#m4').value=msg;
+NW.openModal=(msg,topic)=>{last=document.activeElement;const draft=mm.querySelector('.mail-preview');if(draft)draft.hidden=true;
+  $('#m4').value=msg||'';
   if(topic){const r=$$('input[name=mtopic]').find(x=>x.value===topic);if(r)r.checked=true}
   m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>$('#m1').focus({preventScroll:true}),350)};
 const close=()=>{m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('lock');last&&last.focus&&last.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-modal]');if(b){e.preventDefault();NW.openModal(b.dataset.msg??null,b.dataset.topic)}});
 m.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
-$('#m-form').addEventListener('submit',e=>{e.preventDefault(); // TODO: подключить отправку заявки на почту / в CRM
-  mm.classList.add('done');e.target.reset()});
-
 /* ===== Список заявки (корзина без оплаты) ===== */
 const P=window.NW_PRODUCTS||[];const byId=id=>P.find(p=>p.id===id);
 let list=store.get('nw-req',[]).filter(i=>byId(i.id));
 const drw=$('#drw'),body=$('#drw-b'),btn=$('#req-btn'),foot=$('#drw-f');
-const unitOf=p=>p.u==='кг'?'кг':(p.u?'шт':'ед.');
+const unitOf=p=>p.u==='100 г'?'× 100 г':p.u;
 NW.unitOf=unitOf;
 const save=()=>{store.set('nw-req',list);render()};
 const render=()=>{
-  const n=list.length;btn.classList.toggle('has',n>0);btn.querySelector('b').textContent=n;
+  const draft=foot.querySelector('.mail-preview');if(draft)draft.hidden=true;const n=list.length;btn.classList.toggle('has',n>0);btn.querySelector('b').textContent=n;
   if(!n){body.innerHTML='<div class="drw-empty"><svg viewBox="0 0 69 55"><use href="#bear"/></svg><b>Список пуст</b><p>Добавляйте позиции из каталога — отправим менеджеру одной заявкой.</p><a class="btn btn-out" href="catalog.html" style="margin-top:20px">В каталог</a></div>';foot.style.display='none';return}
   foot.style.display='';let sum=0,exact=true;
   body.innerHTML=list.map(i=>{const p=byId(i.id);const s=p.p*i.q;sum+=s;if(!p.u)exact=false;
@@ -112,7 +109,7 @@ const render=()=>{
 };
 NW.add=(id,q=1)=>{const p=byId(id);if(!p)return;const it=list.find(i=>i.id===id);if(it)it.q=+(it.q+q).toFixed(1);else list.push({id,q});save();
   btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');NW.toast('«'+p.n+'» в списке заявки')};
-NW.openDrawer=()=>{foot.classList.remove('sent');drw.classList.add('open');document.body.classList.add('lock')};
+NW.openDrawer=()=>{drw.querySelector('.pn').scrollTop=0;drw.classList.add('open');document.body.classList.add('lock')};
 const closeD=()=>{drw.classList.remove('open');document.body.classList.remove('lock')};
 btn.onclick=NW.openDrawer;
 drw.addEventListener('click',e=>{if(e.target.closest('[data-dclose]'))closeD();
@@ -120,12 +117,8 @@ drw.addEventListener('click',e=>{if(e.target.closest('[data-dclose]'))closeD();
   if(e.target.closest('.del')){list=list.filter(i=>i!==it);save()}
   const d=e.target.closest('[data-d]');if(d){it.q=Math.max(1,+(it.q+ +d.dataset.d).toFixed(1));save()}});
 drw.addEventListener('change',e=>{const ri=e.target.closest('.ri');if(!ri)return;const it=list.find(i=>i.id===ri.dataset.id);it.q=Math.max(.5,parseFloat(e.target.value.replace(',','.'))||1);save()});
-$('#drw-form').addEventListener('submit',e=>{e.preventDefault();
-  /* TODO: отправить состав заявки (list) и контакты на почту / в CRM */
-  foot.classList.add('sent');list=[];store.set('nw-req',list);
-  setTimeout(()=>{render();foot.style.display=''},50)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(!a)return;e.preventDefault();
-  const q=a.dataset.qty?+document.querySelector(a.dataset.qty).value||1:1;NW.add(a.dataset.add,q);
+  const q=a.dataset.qty?Math.max(1,parseFloat(document.querySelector(a.dataset.qty).value.replace(',','.'))||1):1;NW.add(a.dataset.add,q);
   a.classList.add('ok');const o=a.innerHTML;a.innerHTML='<svg><use href="#i-check"/></svg>'+(a.classList.contains('btn')?'Добавлено':'');setTimeout(()=>{a.classList.remove('ok');a.innerHTML=o},1300)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(m.classList.contains('open'))close();if(drw.classList.contains('open'))closeD()});
 render();
