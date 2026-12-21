@@ -12,15 +12,14 @@
           <img id="pimg" alt="" onload="this.style.opacity=1" onerror="this.style.opacity=0">
           <div class="stamp" id="pstamp"></div>
         </div>
-        <div class="pd-thumbs" id="pthumbs"></div>
       </div>
       <div class="pd-info">
-        <span class="art" id="part">Артикул уточняется</span>
+        <span class="art" id="part"></span>
         <h1 id="pname">Товар</h1>
-        <span class="stock" id="pstock"><i></i>В наличии</span>
+        <span class="stock" id="pstock"><i></i>В наличии по данным каталога</span>
         <div class="buy">
           <div class="price" id="pprice">0 ₽</div>
-          <p class="pnote">Ориентировочная цена. Точную стоимость и фасовку подтвердит менеджер.</p>
+          <p class="pnote">Данные на 21 декабря 2026 года.</p>
           <div class="buy-row">
             <div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><input id="pq" value="1" inputmode="decimal" aria-label="Количество"><span id="pu">кг</span><button type="button" data-q="1" aria-label="Больше">+</button></div>
             <button class="btn btn-wine" id="padd" data-qty="#pq">В список заявки <svg><use href="#i-plus"/></svg></button>
@@ -28,8 +27,8 @@
           <a href="#" class="btn btn-out" style="width:100%;margin-top:12px" data-modal id="pask">Задать вопрос менеджеру</a>
         </div>
         <div class="specs">
-          <div class="spec"><span class="ic"><svg><use href="#i-box"/></svg></span><div><small>Упаковка</small><b id="spack">—</b></div></div>
-          <div class="spec"><span class="ic"><svg><use href="#i-truck"/></svg></span><div><small>Доставка</small><b>Бесплатно, СПб</b></div></div>
+          <div class="spec"><span class="ic"><svg><use href="#i-box"/></svg></span><div><small>Фасовка</small><b id="spack">—</b></div></div>
+          <div class="spec"><span class="ic"><svg><use href="#i-truck"/></svg></span><div><small>Доставка</small><b>Бесплатно от 10 000 ₽</b></div></div>
           <div class="spec"><span class="ic"><svg><use href="#i-doc"/></svg></span><div><small>Документы</small><b>Ветсопровождение</b></div></div>
           <div class="spec"><span class="ic"><svg><use href="#i-leaf"/></svg></span><div><small>Состав</small><b>Без химических консервантов</b></div></div>
         </div>
@@ -73,40 +72,41 @@ const name=p.n.replace(/ ?ПРЕМИУМ/,'');const prem=/ПРЕМИУМ/.test(p
 document.title=name+' — купить оптом | Северная Волна';
 $('#bc-cat').textContent=c.n;$('#bc-cat').href='catalog.html#'+c.id;$('#more-cat').href='catalog.html#'+c.id;
 $('#pname').textContent=name;
-if(p.art)$('#part').textContent='Артикул '+p.art;
+if(p.art)$('#part').textContent='Артикул '+p.art;else $('#part').remove();
 $('#pprice').innerHTML=NW.fmt(p.p)+' ₽<small>'+(p.u?'/ '+p.u:'')+'</small>';
 $('#pu').textContent=NW.unitOf(p);
 $('#padd').dataset.add=p.id;
 $('#pask').dataset.msg='Вопрос по позиции: '+name;
-$('#pstamp').innerHTML=(p.f.includes('new')?'<span class="tag new">New</span>':'')+(p.f.includes('sale')?'<span class="tag sale">Sale</span>':'')+(prem?'<span class="tag prem">★ Премиум</span>':'');
-$('#spack').textContent=/в\/у/.test(p.n)?'Вакуум':(/(\d+ ?г|кг)/.test(p.n)?'Фасованный':'Весовой');
-if(!p.stock)$('#pstock').innerHTML='<i></i>Наличие уточняйте у менеджера';
-/* gallery: фото категории + смежные (замените на фото товара) */
-const imgs=[p.img,c.img,'u:1779517935205-308980c8a9e9','u:1773739685848-a46fb41ae4f0'].filter((v,i,a)=>a.indexOf(v)===i);
-const main=$('#pimg');main.src=NW_SRC(imgs[0],1200);main.alt=name;
-$('#pthumbs').innerHTML=imgs.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}" aria-label="Фото ${i+1}"><img src="${NW_SRC(s,300)}" alt="" loading="lazy" onerror="this.remove()"></button>`).join('');
-$('#pthumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;main.style.opacity=1;main.src=NW_SRC(b.dataset.s,1200);$('#pthumbs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#pstamp').innerHTML=(p.f.includes('new')?'<span class="tag new">Новинка</span>':'')+(p.f.includes('sale')?'<span class="tag sale">Акция</span>':'')+(prem?'<span class="tag prem">★ Премиум</span>':'');
+if(/в\/у/.test(p.n))$('#spack').textContent='Вакуумная упаковка';
+else $('#spack').closest('.spec').remove();
+if(p.illustration){
+ const note=document.createElement('p');note.className='photo-note';
+ note.textContent='Иллюстрация товара. Внешний вид и упаковка могут отличаться.';
+ $('#pmain').after(note);
+}
+
+const main=$('#pimg');main.src=NW_SRC(p.img,1200);main.alt=name;
 const pm=$('#pmain');pm.addEventListener('click',()=>pm.classList.toggle('zoom'));
 pm.addEventListener('mousemove',e=>{const r=pm.getBoundingClientRect();main.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
 pm.addEventListener('mouseleave',()=>pm.classList.remove('zoom'));
 /* хранение */
-const S=p.store||(/с\/м|в\/м/.test(p.n)?[-20,-18]:null);
-if(S){const pos=t=>(t+20)/30*100;$('#tok').style.left=pos(S[0])+'%';$('#tok').style.width=Math.max(3,pos(S[1])-pos(S[0]))+'%';
- $('#tlabel').textContent=(S[0]===-20?'не выше −18 °C':('от '+(S[0]>0?'+':'')+S[0]+' до +'+S[1]+' °C'))}
-else{$('#tok').style.display='none';$('#tlabel').textContent='уточняйте у менеджера'}
-if(p.life){$('#llabel').textContent=p.life+' суток';$('#shelf').innerHTML=Array.from({length:Math.min(p.life,14)},(_,i)=>`<i style="transition-delay:${.4+i*.08}s">${i+1}</i>`).join('')}
-else{$('#llabel').textContent='указан на упаковке';$('#shelf').style.display='none'}
-/* описание */
-const fish=(name.match(/Лосось|Форель|Треска|Судак|Палтус|Тунец|Сельдь|Скумбрия|Белуга|Кета|Горбуша|Креветка|Мидии|Гребешок|Кальмар|Осьминог|Икра|Зубатка|Масляная|Пикша|Минтай|Щука|Кижуч|Камбала|Окунь|Сайда|Тилапия|Пангасиус/)||[c.n])[0];
-$('#pdesc').innerHTML=`<p><b>${name}</b> — позиция категории «${c.n.toLowerCase()}». ${c.d}.</p>
-<p>Сырьё закупаем у проверенных хозяйств и импортёров, разделку и упаковку выполняем на собственном производстве в Ленинградской области. Каждая партия сопровождается ветеринарными документами.</p>
-<ul><li>Без химических консервантов</li><li>Ручная разделка и контроль на каждом этапе</li><li>Доставка с соблюдением температурного режима</li></ul>
-<p>Нужна другая нарезка, порционирование или фасовка? <a href="services.html" style="color:var(--wine);font-weight:700">Сделаем под ваши техкарты →</a></p>`;
-$('#pchef').innerHTML=`<h3 style="margin-top:0">Как работать с продуктом</h3><ul>
-<li>Приёмка: проверьте целостность упаковки и температуру продукта при получении.</li>
-<li>Храните в заводской упаковке до начала работы, вскрытый продукт — используйте в течение смены.</li>
-<li>Планируйте закупку под фактический расход: мы привозим регулярно, запас на складе не нужен.</li></ul>
-<blockquote>«${fish}» стабильного качества — это предсказуемый выход порций и себестоимость блюда.</blockquote>`;
+if(p.store){
+ const lo=p.store[0],hi=p.store.at(-1),degree=n=>n>0?'+'+n:String(n).replace('-','−');
+ $('#tok').style.left=((lo+20)/30*100)+'%';
+ $('#tok').style.width=Math.max(2,(hi-lo)/30*100)+'%';
+ $('#tlabel').textContent=(lo===hi?degree(lo):'от '+degree(lo)+' до '+degree(hi))+' °C';
+ $('#llabel').textContent=p.life;
+ $('#shelf').remove();
+}else $('#ptherm').remove();
+if(p.c==='asia'){
+ document.querySelectorAll('.specs .spec:not(:has([href="#i-truck"]))').forEach(el=>el.remove());
+ $('#pdesc').textContent=name+' — '+c.n.toLowerCase()+'.';
+}else{
+ $('#pdesc').innerHTML='<p><b>'+name+'</b></p><p>'+c.n+'. '+c.d+'.</p><p>Доставка с соблюдением температурного режима.</p>';
+ if(!['kelp','caviar','sea'].includes(p.c))$('#pdesc').insertAdjacentHTML('beforeend','<p>Нужна другая нарезка или фасовка?<br><a class="product-link" href="services.html#tz">Продукция под заказ</a></p>');
+}
+$('#pchef').innerHTML='<h3 style="margin-top:0">Приёмка и хранение</h3><p>При получении проверьте целостность упаковки, маркировку и срок годности. Соблюдайте условия хранения, указанные производителем на упаковке.</p>';
 /* похожие */
 const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4);
 $('#rel').innerHTML=rel.map(NW.card).join('');
